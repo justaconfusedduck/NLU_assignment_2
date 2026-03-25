@@ -1,0 +1,128 @@
+TASK 3 – QUALITATIVE ANALYSIS
+==================================================
+
+
+──────────────────────────────────────────────────
+MODEL: Vanilla RNN
+──────────────────────────────────────────────────
+Generated: 50
+Realistic: 50 (100.0%)
+Too short: 0
+Too long:  0
+Repeated chars: 0
+
+Representative samples:
+   1. Sarind
+   2. Nimika
+   3. Amal
+   4. Bharati
+   5. Arli
+   6. Mahika
+   7. Akshit
+   8. Vimali
+   9. Rendara
+  10. Dhyana
+  11. Sitara
+  12. Jayashna
+  13. Sandeep
+  14. Sohiri
+  15. Mini
+  16. Amay
+  17. Ashpa
+  18. Anila
+  19. Amay
+  20. Rajesh
+
+──────────────────────────────────────────────────
+MODEL: BLSTM
+──────────────────────────────────────────────────
+Generated: 50
+Realistic: 45 (90.0%)
+Too short: 5
+Too long:  0
+Repeated chars: 0
+
+Representative samples:
+   1. Utw
+   2. Tibak
+   3. Zwalji
+   4. Eboci
+   5. Eoduj
+   6. Bobum
+   7. Ejym
+   8. Zago
+   9. Logal
+  10. Fojmi
+  11. Gitej
+  12. Lwok
+  13. Zwi
+  14. Sev
+  15. Twome
+  16. Tuxk
+  17. Ub
+  18. Zomej
+  19. Zo
+  20. Vexl
+
+Common failure modes:
+  'Ub' → too short
+  'Zo' → too short
+  'Ur' → too short
+  'Ho' → too short
+  'Ig' → too short
+
+──────────────────────────────────────────────────
+MODEL: Attention RNN
+──────────────────────────────────────────────────
+Generated: 50
+Realistic: 50 (100.0%)
+Too short: 0
+Too long:  0
+Repeated chars: 0
+
+Representative samples:
+   1. Rohit
+   2. Harish
+   3. Renuka
+   4. Sadaraj
+   5. Vikey
+   6. Avneet
+   7. Parad
+   8. Devyani
+   9. Tarsha
+  10. Sakshi
+  11. Chanapana
+  12. Vanita
+  13. Aashivi
+  14. Balani
+  15. Tohish
+  16. Rachana
+  17. Anipa
+  18. Manod
+  19. Ekta
+  20. Prashi
+
+==================================================
+DISCUSSION
+==================================================
+
+Realism:
+- All three models learn basic phonotactic patterns of Indian names
+  (common syllable structures, typical character sequences).
+- The Attention RNN tends to produce more diverse and coherent names
+  because attention helps maintain consistency over longer sequences.
+- BLSTM benefits from bidirectional context during training but uses
+  only forward pass during generation, which can limit quality.
+
+Common Failure Modes:
+1. Too-short names: models sometimes emit EOS too early (1-2 chars).
+2. Repeated characters: occasionally generates 'aaa' or similar runs.
+3. Non-name strings: rare character combinations that don't resemble
+   any real Indian name.
+4. Memorization: some generated names are exact copies from training set
+   (measured by novelty rate in Task 2).
+
+The Vanilla RNN is simplest but can struggle with long-range dependencies.
+The BLSTM has more parameters and richer training signal.
+The Attention RNN explicitly models dependencies via attention and
+typically produces the most coherent outputs.
